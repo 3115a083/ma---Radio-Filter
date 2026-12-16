@@ -1,6 +1,6 @@
 # Isolated Music Assistant image; no scripts or packages downloaded from this repo at build time.
 # Update this upstream release tag only after review and CI validation.
-FROM ghcr.io/music-assistant/server:2.10.6
+FROM ghcr.io/music-assistant/server:2.10.16@sha256:438e425a7490754c6319e7fbacbbd409680922e22a10a991c6b4425101f9c3f6
 
 ARG BUILD_VERSION=0.1.0
 ARG BUILD_ARCH=amd64

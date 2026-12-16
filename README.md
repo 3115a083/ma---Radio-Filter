@@ -17,13 +17,13 @@
 1. **Make a full Home Assistant backup** including the existing Music Assistant App. Save/export your Music Assistant configuration before proceeding. The new App has *separate data storage* and does **not** automatically migrate existing libraries/settings.
 2. In Home Assistant, open **Settings → Apps → App store → three dots (⋮) → Repositories**.
 3. Add this URL: `https://github.com/3115a083/ma---Radio-Filter` and confirm.
-4. Refresh the App store, find **Music Assistant with Radio Filter** and choose **Install**. Home Assistant will build the custom App from its included Dockerfile using the version-tagged Music Assistant server image. This may require storage and build time.
+4. Refresh the App store, find **Music Assistant with Radio Filter** and choose **Install**. Home Assistant will build the custom App from its included Dockerfile using the version- and digest-pinned Music Assistant server image. This may require storage and build time.
 5. **Stop the original Music Assistant App** so two servers do not compete on the same host/port. Start **Music Assistant with Radio Filter** and select **Open Web UI**.
 6. In the new Music Assistant Web UI, go to **Settings → Plugins → Add a plugin → Radio Filter**. Open its configuration and create the rules using dropdowns and input fields. Any Home Assistant Music Assistant integration connected to the previous server may need to be reconfigured.
 
 To revert, stop the custom App and restart your original Music Assistant App. Restore its backup if required.
 
-**Important:** This Home Assistant App variant is experimental and is **not** an update to the official App. It has not yet been tested on a live Home Assistant OS system. Upstream Music Assistant server is pinned to version `2.10.6` in `radio_filter_app/Dockerfile`; review updates carefully. For App-specific details, see [App docs](radio_filter_app/DOCS.md).
+**Important:** This Home Assistant App variant is experimental and is **not** an update to the official App. It has not yet been tested on a live Home Assistant OS system. Upstream Music Assistant server is pinned to version `2.10.16` in `radio_filter_app/Dockerfile`; review updates carefully. For App-specific details, see [App docs](radio_filter_app/DOCS.md).
 
 ## Install into a standalone Music Assistant server (Docker / developer install)
 
