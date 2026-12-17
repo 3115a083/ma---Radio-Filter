@@ -50,3 +50,20 @@ jobs:
                       if node.func.id in {"eval", "exec", "compile", "__import__"}:
                           raise SystemExit(f"Forbidden dynamic code execution: {node.func.id} in {path}")
           PY
+
+  app-image-compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build experimental app on patched upstream image (no push)
+        run: docker build --tag radio-filter-ci:local radio_filter_app
+      - name: Import provider in actual Music Assistant environment (no server start)
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --env PYTHONDONTWRITEBYTECODE=1 \
+            --entrypoint /app/venv/bin/python radio-filter-ci:local \
+            -c 'from music_assistant.providers.radio_filter import RadioFilter; print(RadioFilter.__name__)'
