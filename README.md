@@ -2,6 +2,33 @@
 
 **Radio Filter** is an experimental Music Assistant plugin for **internet radio only**. It detects blocked artists, individual songs, radiotext keywords (e.g. advertisements/news) and scheduled segments, then mutes or plays replacement music before returning to the original live radio.
 
+
+## Native Music Assistant 2.11 community plugin
+
+**Preferred installation:** Music Assistant 2.11+ supports community plugins in its Marketplace. This repository is being prepared for the official Music Assistant community catalog. **It is not listed yet**, so do not expect to find it in the Marketplace until the first release has passed the official checks and the catalog maintainers have approved it.
+
+Once listed, an administrator installs the plugin without editing Docker images or replacing the Home Assistant App:
+
+1. Open Music Assistant **Marketplace**.
+2. Enable the **Community catalog** in Discover, or in the Marketplace overflow menu, and accept its warning.
+3. Go to **Settings → Plugins → Add a plugin** or select **Plugins** in the Marketplace.
+4. Choose **Radio Filter** with the **Community** label and select Install/Add.
+5. Configure the artist/song/keyword/time filters in the built-in graphical plugin settings.
+
+**Development test before catalog admission:** A separate Music Assistant DEV SERVER (or `ghcr.io/music-assistant/server:dev` Docker image) can load `3115a083/ma---Radio-Filter@main` via the `PROVIDER_REPO` setting. Use separate data and stop the regular Music Assistant service so ports do not conflict. The production 2.11 Marketplace cannot install arbitrary GitHub URLs: only accepted catalog entries. [Official development instructions](https://contributors.music-assistant.io/providers/building-a-provider/).
+
+### Publication checklist
+
+- [x] Correct provider folder: `radio_filter/` with `__init__.py`, `manifest.json`, `strings.json`.
+- [x] Official Music Assistant community catalog CI targeting stable 2.11.
+- [ ] Add a repository **open-source LICENSE**. Its terms must be chosen by the author.
+- [ ] Verify on the 2.11 server and test the configuration GUI/playback on a real installation.
+- [ ] Publish a normal GitHub Release tagged `v0.1.0` or later (not a prerelease).
+- [ ] [Submit the release to the community catalog](https://github.com/music-assistant/community-catalog/issues/new?template=submit-provider.yml) as the repository owner. Catalog maintainers decide on admission.
+
+Radio Filter changes how advertising and other blocked radio segments are heard by muting or playing user-selected alternatives. The catalog maintainers must determine whether this purpose complies with their [community catalog rules](https://github.com/music-assistant/.github/blob/main/COMMUNITY_CATALOG_RULES.md). No catalog acceptance is guaranteed.
+
+
 ## Features
 
 - Native **graphical rule editor in Music Assistant's plugin settings**. No JSON or programming required. Click **Add another rule**, select the artist/song/radiotext/schedule trigger, optionally select a particular radio station, and choose the blocking action.
@@ -10,9 +37,9 @@
 - Automatic return when the original ICY stream is clear, after one replacement song, or after a safety timeout. Approximate blocked-song-duration matching is available.
 - Weekday/overnight time rules, station priority, bounded metadata monitoring and safe player-state cleanup.
 
-## Install as a Home Assistant OS App (recommended for HAOS)
+## Legacy alternative: separate Home Assistant OS App (not recommended for 2.11)
 
-**The stock Music Assistant App cannot load third-party Python providers directly from a GitHub URL.** This repository therefore includes a separate **Music Assistant with Radio Filter** Home Assistant App, which contains the plugin within its own Music Assistant server image.
+**Music Assistant 2.11 and later installs accepted community providers through its Marketplace.** The following older workaround remains available but is not needed once the plugin is admitted to the catalog. This repository also includes a separate **Music Assistant with Radio Filter** Home Assistant App, which contains the plugin within its own Music Assistant server image.
 
 1. **Make a full Home Assistant backup** including the existing Music Assistant App. Save/export your Music Assistant configuration before proceeding. The new App has *separate data storage* and does **not** automatically migrate existing libraries/settings.
 2. In Home Assistant, open **Settings → Apps → App store → three dots (⋮) → Repositories**.
@@ -25,7 +52,7 @@ To revert, stop the custom App and restart your original Music Assistant App. Re
 
 **Important:** This Home Assistant App variant is experimental and is **not** an update to the official App. It has not yet been tested on a live Home Assistant OS system. Upstream Music Assistant server is pinned to version `2.10.16` in `radio_filter_app/Dockerfile`; review updates carefully. For App-specific details, see [App docs](radio_filter_app/DOCS.md).
 
-## Install into a standalone Music Assistant server (Docker / developer install)
+## Legacy alternative: manual installation into the server (not recommended)
 
 1. Download or clone this repository.
 2. Copy `radio_filter/` into the server's installed Python package at `music_assistant/providers/radio_filter/`. The exact site-packages path is image dependent. For Docker, use a controlled immutable custom image rather than modifying running containers.
