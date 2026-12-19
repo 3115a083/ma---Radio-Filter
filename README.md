@@ -21,7 +21,7 @@ Once listed, an administrator installs the plugin without editing Docker images 
 
 - [x] Correct provider folder: `radio_filter/` with `__init__.py`, `manifest.json`, `strings.json`.
 - [x] Official Music Assistant community catalog CI targeting stable 2.11.
-- [ ] Add a repository **open-source LICENSE**. Its terms must be chosen by the author.
+- [x] Add an [MIT open-source license](LICENSE), copyright 2026 3115a083.
 - [ ] Verify on the 2.11 server and test the configuration GUI/playback on a real installation.
 - [ ] Publish a normal GitHub Release tagged `v0.1.0` or later (not a prerelease).
 - [ ] [Submit the release to the community catalog](https://github.com/music-assistant/community-catalog/issues/new?template=submit-provider.yml) as the repository owner. Catalog maintainers decide on admission.
@@ -89,3 +89,7 @@ The GUI currently lists at most 300 library radios/tracks/playlists in dropdowns
 CI compiles the Python sources, runs rule/security regression tests, checks for prohibited dynamic-code execution, and verifies that the Home Assistant App contains the same provider code as the standalone plugin. External Action versions are pinned by commit SHA. See [GitHub Actions](https://github.com/3115a083/ma---Radio-Filter/actions).
 
 **Repository rulesets/branch protection must still be enabled by the repository administrator** under GitHub Settings. See [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE). Copyright (c) 2026 3115a083.
