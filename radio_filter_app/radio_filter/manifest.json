@@ -7,6 +7,8 @@
     "@3115a083"
   ],
   "requirements": [],
-  "documentation": "https://github.com/3115a083/ma---Radio-Filter",
-  "multi_instance": false
+  "documentation": "https://github.com/3115a083/ma---Radio-Filter#readme",
+  "multi_instance": false,
+  "stage": "beta",
+  "support_url": "https://github.com/3115a083/ma---Radio-Filter/issues"
 }
