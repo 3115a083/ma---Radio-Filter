@@ -1,0 +1,6 @@
+{
+  "manifest": {
+    "name": "Radio Filter",
+    "description": "Mute or replace configured songs, artists and segments during internet radio playback."
+  }
+}
